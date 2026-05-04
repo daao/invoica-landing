@@ -8,7 +8,7 @@
   <meta property="og:title" content="Invoica — API PDF pour freelances & agences françaises"/>
   <meta property="og:description" content="Générez des documents PDF professionnels via API. Factures, devis, bons de commande, CRA."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     :root {
       --navy: #0A1628;
@@ -20,7 +20,8 @@
       --white: #F0F4FF;
       --grey: #8899BB;
       --mono: 'DM Mono', monospace;
-      --sans: 'Syne', sans-serif;
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Bricolage Grotesque', sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,10 +62,11 @@
 
     .nav-logo {
       font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       color: var(--white);
       text-decoration: none;
+      font-family: var(--display);
     }
 
     .nav-logo span { color: var(--accent); }
@@ -161,9 +163,10 @@
     }
 
     h1 {
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 800;
-      line-height: 1.05;
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       margin-bottom: 1.5rem;
       animation: fadeUp 0.6s 0.1s ease both;
@@ -175,11 +178,12 @@
     }
 
     .hero-sub {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--grey);
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 2.5rem;
-      font-weight: 400;
+      font-weight: 300;
+      font-family: var(--sans);
       animation: fadeUp 0.6s 0.2s ease both;
     }
 
@@ -335,11 +339,12 @@
     }
 
     h2 {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 800;
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 1rem;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     h2 em { font-style: normal; color: var(--accent); }
@@ -393,9 +398,10 @@
     }
 
     .doc-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 600;
       margin-bottom: 0.6rem;
+      font-family: var(--display);
     }
 
     .doc-card p {
@@ -431,8 +437,9 @@
 
     .feat-text h4 {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 0.4rem;
+      font-family: var(--display);
     }
 
     .feat-text p {
@@ -533,24 +540,28 @@
           <div class="dot dot-r"></div>
           <div class="dot dot-y"></div>
           <div class="dot dot-g"></div>
-          <span class="code-label">exemple.py</span>
+          <span class="code-label">generate_invoice.py</span>
         </div>
-        <pre><span class="c-grey"># Générer une facture PDF en 5 lignes</span>
-<span class="c-blue">import</span> <span class="c-white">requests</span>
+        <pre><span class="c-grey"># Générer une facture PDF avec Invoica</span>
+<span class="c-blue">import</span> <span class="c-white">requests, base64</span>
 
-<span class="c-white">response</span> = <span class="c-white">requests</span>.<span class="c-green">post</span>(
-  <span class="c-yellow">"https://invoica.p.rapidapi.com/invoice"</span>,
+<span class="c-white">res</span> = <span class="c-white">requests</span>.<span class="c-green">post</span>(
+  <span class="c-yellow">"https://invoica.p.rapidapi.com/invoices"</span>,
   <span class="c-white">headers</span>={<span class="c-yellow">"X-RapidAPI-Key"</span>: <span class="c-yellow">"YOUR_KEY"</span>},
   <span class="c-white">json</span>={
-    <span class="c-yellow">"client"</span>: <span class="c-yellow">"Acme Corp"</span>,
-    <span class="c-yellow">"montant"</span>: <span class="c-orange">1500.00</span>,
-    <span class="c-yellow">"tva"</span>: <span class="c-orange">20</span>,
-    <span class="c-yellow">"devise"</span>: <span class="c-yellow">"EUR"</span>
+    <span class="c-yellow">"provider"</span>: {<span class="c-yellow">"name"</span>: <span class="c-yellow">"Jean Dupont"</span>,
+                 <span class="c-yellow">"siret"</span>: <span class="c-yellow">"123 456 789 00012"</span>},
+    <span class="c-yellow">"invoice"</span>: {<span class="c-yellow">"reference"</span>: <span class="c-yellow">"FAC-2025-018"</span>,
+                <span class="c-yellow">"vatRate"</span>: <span class="c-orange">0.20</span>,
+                <span class="c-yellow">"vatExempt"</span>: <span class="c-orange">False</span>, <span class="c-grey">...</span>}
   }
 )
 
-<span class="c-grey"># ✅ PDF prêt à télécharger</span>
-<span class="c-white">pdf_url</span> = <span class="c-white">response</span>.<span class="c-green">json</span>()[<span class="c-yellow">"pdf_url"</span>]</pre>
+<span class="c-grey"># ✅ Décoder et sauvegarder le PDF</span>
+<span class="c-white">data</span> = <span class="c-white">res</span>.<span class="c-green">json</span>()
+<span class="c-white">pdf</span> = base64.<span class="c-green">b64decode</span>(<span class="c-white">data</span>[<span class="c-yellow">"pdfBase64"</span>])
+<span class="c-blue">with</span> <span class="c-green">open</span>(<span class="c-yellow">"FAC-2025-018.pdf"</span>, <span class="c-yellow">"wb"</span>) <span class="c-blue">as</span> f:
+    f.<span class="c-green">write</span>(<span class="c-white">pdf</span>)</pre>
       </div>
     </div>
   </div>
